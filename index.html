@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Stages of Family Development | PHN Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover, .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { fd: { light: '#ecfdf5', DEFAULT: '#0f766e', dark: '#064e3b', accent: '#d97706' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-fd-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-chart-line mr-2"></i> Family Dev.</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-fd-dark to-fd text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-chart-line text-fd-light mr-2"></i> Family Development</h1>
+            <p class="text-sm text-slate-300 mt-1 font-medium">Duvall's Life Cycle · CHN White Book</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-fd-light text-fd-dark border-r-4 border-fd-dark"><i class="fa-solid fa-house w-6 nav-icon"></i> Start</button></li>
+                <li><button onclick="showSection('intro')" id="btn-intro" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Introduction & Concepts</button></li>
+                <li><button onclick="showSection('stages')" id="btn-stages" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-diagram-project w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> 8 Stages of Family Development</button></li>
+                <li><button onclick="showSection('tasks')" id="btn-tasks" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-list-check w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Developmental Tasks by Stage</button></li>
+                <li><button onclick="showSection('transitions')" id="btn-transitions" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-arrows-spin w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Factors Affecting Transitions</button></li>
+                <li><button onclick="showSection('phnrole')" id="btn-phnrole" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHN Role & Family Life Cycle</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Mnemonics & Key Facts</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <!-- Active Recall Toggle -->
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-fd mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-fd"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-fd-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-chart-line text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-fd-light mb-6"><i class="fa-solid fa-people-arrows text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Community Health Nursing</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 drop-shadow-md">Stages of Family Development<br><span class="text-3xl md:text-5xl text-fd-light">(Duvall's Family Life Cycle)</span></h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10"><p class="text-lg font-medium">"Understanding where a family is in its life cycle helps the PHN provide appropriate, timely interventions."</p></div>
+                        <button onclick="unlockFirstSection()" class="bg-fd hover:bg-fd-dark text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Start Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Introduction & Concepts -->
+            <section id="intro" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-fd pb-3"><i class="fa-solid fa-book-open text-fd mr-4"></i> Introduction & Concepts</h2>
+                    <div class="bg-slate-50 border-l-4 border-fd p-4 mb-6 rounded-r">
+                        <p><strong class="text-fd-dark">Family Development Theory (Duvall, 1977):</strong> Families progress through predictable stages over time, each with specific developmental tasks. The PHN uses this framework to assess family needs and provide stage‑appropriate nursing interventions.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-circle-info text-fd"></i> Key Concepts</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li><span class="reveal-text">Family life cycle</span> – series of stages from formation to dissolution.</li>
+                                <li><span class="reveal-text">Developmental tasks</span> – responsibilities the family must accomplish at each stage to move successfully to the next.</li>
+                                <li><span class="reveal-text">Transition points</span> – marriage, birth of first child, children leaving home, retirement, death.</li>
+                                <li>The CHN White Book (p. 128) emphasizes a <span class="reveal-text">"life span approach"</span> to family health.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-chart-simple text-fd"></i> Why Stages Matter for PHN</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Predictable health risks at each stage (e.g., pregnancy in childbearing stage, chronic illness in aging stage).</li>
+                                <li>Tailored health education – prenatal classes for expectant families, parenting programs for families with young children, etc.</li>
+                                <li>Identify families at risk of developmental delay or crisis.</li>
+                                <li>Plan preventive services (immunizations, well‑child visits, elderly care).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('intro')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3 text-2xl text-fd"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: The 8 Stages (Duvall's) -->
+            <section id="stages" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-fd pb-3"><i class="fa-solid fa-diagram-project text-fd mr-4"></i> The 8 Stages of Family Development</h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full border text-sm">
+                            <thead class="bg-fd text-white"><tr><th class="p-2">Stage</th><th class="p-2">Description</th><th class="p-2">Marital/Family Status</th></tr></thead>
+                            <tbody class="divide-y">
+                                <tr><td class="p-2 font-bold">1. Beginning family</td><td class="reveal-text">Newly married couple, no children</td><td>Newlyweds</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-bold">2. Childbearing family</td><td class="reveal-text">Oldest child birth – 30 months</td><td>Expectant/parents of infant</td></tr>
+                                <tr><td class="p-2 font-bold">3. Family with preschool children</td><td class="reveal-text">Oldest child 2.5 – 6 years</td><td>Parents of preschoolers</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-bold">4. Family with school‑age children</td><td class="reveal-text">Oldest child 6 – 13 years</td><td>Parents of school‑age</td></tr>
+                                <tr><td class="p-2 font-bold">5. Family with teenagers</td><td class="reveal-text">Oldest child 13 – 20 years</td><td>Parents of adolescents</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-bold">6. Launching family</td><td class="reveal-text">Oldest child leaves home until youngest leaves</td><td>Empty nest begins</td></tr>
+                                <tr><td class="p-2 font-bold">7. Middle‑aged family (empty nest)</td><td class="reveal-text">From empty nest to retirement</td><td>Couple alone, no children at home</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-bold">8. Aging family</td><td class="reveal-text">From retirement to death of both spouses</td><td>Older couple / widow(er)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Flip card: Stages mnemonic -->
+                    <div class="flip-card w-full md:w-2/3 mx-auto mt-6 mb-4 perspective-1000 cursor-pointer" id="flipCardStages">
+                        <div class="relative h-44 w-full transition-all duration-500 transform-style-3d flip-inner rounded-xl">
+                            <div class="absolute h-full w-full bg-slate-50 border-2 border-slate-300 rounded-xl shadow-md flex flex-col items-center justify-center backface-hidden"><p class="text-sm font-bold">Tap/Hover</p><h3 class="text-2xl font-black text-fd-dark">Stages Mnemonic</h3></div>
+                            <div class="absolute h-full w-full bg-fd-dark text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-4 text-center backface-hidden rotate-y-180">
+                                <p class="text-sm leading-tight"><strong>B.C.P.S.T.L.M.A.</strong><br>Beginning, Childbearing, Preschool, School‑age, Teenagers, Launching, Middle‑aged, Aging</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('stages')" class="mt-6 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Developmental Tasks by Stage (based on Duvall) -->
+            <section id="tasks" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-fd pb-3"><i class="fa-solid fa-list-check text-fd mr-4"></i> Developmental Tasks by Stage</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-red-800">Stages 1‑4</h3>
+                            <ul class="list-disc pl-5 text-sm mt-2">
+                                <li><strong>Beginning:</strong> Establish mutual relationship, plan for children.</li>
+                                <li><strong>Childbearing:</strong> Adjust to pregnancy, prepare for childbirth, initiate parenting roles.</li>
+                                <li><strong>Preschool:</strong> Adapt to needs of young children, promote development, provide safe environment.</li>
+                                <li><strong>School‑age:</strong> Support child’s education, socialization, health habits (immunizations, nutrition).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-blue-800">Stages 5‑8</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li><strong>Teenagers:</strong> Balance independence with guidance, prepare adolescents for adulthood.</li>
+                                <li><strong>Launching:</strong> Release young adults, reestablish couple relationship, assist with college/marriage.</li>
+                                <li><strong>Middle‑aged:</strong> Adjust to empty nest, maintain health, prepare for retirement.</li>
+                                <li><strong>Aging:</strong> Adjust to decreased energy, cope with loss of spouse, maintain independence, plan for end‑of‑life.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-amber-50 p-3 rounded-lg border-l-4 border-amber-600">
+                        <p class="font-bold">📌 Health risks at each stage: Childbearing – maternal/infant mortality; School‑age – accidents; Teens – risk behaviors; Aging – chronic diseases.</p>
+                    </div>
+                    <button onclick="openQuiz('tasks')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Factors Affecting Family Transitions -->
+            <section id="transitions" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-fd pb-3"><i class="fa-solid fa-arrows-spin text-fd mr-4"></i> Factors Affecting Family Transitions</h2>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li><span class="reveal-text">Unplanned or untimely events</span> – teenage pregnancy, premature birth, early widowhood.</li>
+                        <li><span class="reveal-text">Socioeconomic factors</span> – poverty, unemployment, lack of housing.</li>
+                        <li><span class="reveal-text">Cultural and religious values</span> – influence family size, gender roles, care of elders.</li>
+                        <li><span class="reveal-text">Health of members</span> – chronic illness, disability, mental health issues.</li>
+                        <li><span class="reveal-text">External stressors</span> – natural disasters, war, migration (OFW families).</li>
+                        <li><span class="reveal-text">Availability of support systems</span> – extended family, community resources, social services.</li>
+                        <li><span class="reveal-text">Family resilience</span> – coping skills, communication, problem‑solving ability.</li>
+                    </ul>
+                    <div class="bg-cyan-50 p-3 rounded-lg mt-4 border-l-4 border-cyan-600">
+                        <p class="font-bold">📌 The PHN assesses these factors to identify families at risk for developmental delays or crises.</p>
+                    </div>
+                    <button onclick="openQuiz('transitions')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: PHN Role in Family Life Cycle -->
+            <section id="phnrole" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-fd pb-3"><i class="fa-solid fa-user-nurse text-fd mr-4"></i> PHN Role & Family Life Cycle</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Identify the family’s current stage of development during assessment.</li>
+                        <li>Anticipate developmental tasks and potential health risks for that stage.</li>
+                        <li>Provide targeted health education (e.g., prenatal care for childbearing stage, parenting classes for preschool stage, vaccination reminders for school‑age).</li>
+                        <li>Support families during difficult transitions (e.g., referral for counseling after divorce or death).</li>
+                        <li>Facilitate linkages with community resources (daycare, senior centers, adolescent programs).</li>
+                        <li>Use the nursing process to plan interventions that help families accomplish developmental tasks.</li>
+                        <li>Encourage healthy coping mechanisms and resilience.</li>
+                        <li>Monitor for “off‑time” events (e.g., adolescent pregnancy, early widowhood) and provide intensified support.</li>
+                    </ul>
+                    <div class="bg-indigo-50 p-4 rounded-lg mt-6 border-l-4 border-indigo-600">
+                        <p class="font-bold">🧾 Example: For a family with teenagers, the PHN might provide STI prevention education, substance abuse awareness, and support parent‑teen communication.</p>
+                    </div>
+                    <button onclick="openQuiz('phnrole')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Mnemonics & Key Facts -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-fd pb-3"><i class="fa-solid fa-brain text-fd mr-4"></i> Mnemonics & Key Facts</h2>
+                    <div class="overflow-x-auto rounded-lg border">
+                        <table class="min-w-full text-sm">
+                            <thead class="bg-slate-800 text-white"><tr><th class="p-2">Topic</th><th class="p-2">Mnemonic</th><th class="p-2">Meaning</th></tr></thead>
+                            <tbody>
+                                <tr><td class="p-2 font-semibold">8 stages in order</td><td class="font-black text-fd">Baby Cats Play Softly, Then Leave to Meow Alone</td><td class="reveal-text">Beginning, Childbearing, Preschool, School‑age, Teenagers, Launching, Middle‑aged, Aging</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-semibold">Developmental tasks definition</td><td class="font-black text-fd">TASKS</td><td class="reveal-text">Timely Accomplishments for Successful Kinship & Stability</td></tr>
+                                <tr><td class="p-2 font-semibold">Factors affecting transitions</td><td class="font-black text-fd">S.C.H.E.S.</td><td class="reveal-text">Socioeconomic, Cultural, Health, External stressors, Support systems</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-semibold">PHN interventions by stage</td><td class="font-black text-fd">ACT</td><td class="reveal-text">Anticipate needs, Communicate education, Team up with resources</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final Comprehensive Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">50‑item exam covering Duvall’s 8 stages, developmental tasks, factors affecting transitions, PHN role, and family life cycle concepts. Score ≥80% to master the module.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 text-xl"><i class="fa-solid fa-flag-checkered mr-2"></i> Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score at least <span class="font-bold text-fd">80%</span> to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-fd text-white font-bold py-4 rounded-xl hover:bg-fd-dark transition-colors shadow-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // ---------- QUIZ DATA (based on family development theory & CHN White Book) ----------
+        const quizzes = {
+            intro: { title: "Introduction & Concepts", next: "stages", questions: [
+                { q: "Who developed the family life cycle theory with 8 stages?", options: ["Freud", "Duvall", "Maslow", "Erikson"], ans: 1 },
+                { q: "What is a developmental task in family development?", options: ["A financial goal", "A responsibility the family must accomplish at each stage", "A legal requirement", "A medical procedure"], ans: 1 },
+                { q: "The CHN White Book emphasizes which approach to family health?", options: ["Disease-oriented", "Life span approach", "Hospital-based", "Curative only"], ans: 1 },
+                { q: "The family life cycle begins with:", options: ["Birth of first child", "Marriage (beginning family)", "Retirement", "Child leaving home"], ans: 1 },
+                { q: "Why is family stage important for PHN?", options: ["To predict tax bracket", "To anticipate health risks and provide appropriate interventions", "To label families", "None"], ans: 1 },
+                { q: "A family with a first child aged 1 year is in which stage?", options: ["Beginning", "Childbearing", "Preschool", "School‑age"], ans: 1 },
+                { q: "The final stage of family development is:", options: ["Empty nest", "Aging family", "Launching", "Middle‑aged"], ans: 1 },
+                { q: "Developmental tasks are meant to be accomplished:", options: ["At the end of life", "At each stage to move to next", "Only in childhood", "Only by the mother"], ans: 1 },
+                { q: "Which stage is characterized by the couple adjusting to being alone again after children leave?", options: ["Teenagers", "Launching", "Middle‑aged (empty nest)", "Aging"], ans: 2 },
+                { q: "According to Duvall, how many stages are there in the family life cycle?", options: ["4", "6", "8", "10"], ans: 2 }
+            ] },
+            stages: { title: "The 8 Stages", next: "tasks", questions: [
+                { q: "Stage 1 is called:", options: ["Childbearing", "Beginning family", "Preschool", "Launching"], ans: 1 },
+                { q: "Which stage covers oldest child age 6‑13 years?", options: ["School‑age family", "Preschool", "Teenagers", "Childbearing"], ans: 0 },
+                { q: "The 'launching stage' refers to:", options: ["Children leaving home", "Getting married", "Retirement", "Having first baby"], ans: 0 },
+                { q: "A family with a 15‑year‑old teenager is in stage:", options: ["School‑age", "Teenagers", "Launching", "Middle‑aged"], ans: 1 },
+                { q: "The stage where the couple is newly married with no children is:", options: ["Beginning family", "Childbearing", "Preschool", "Empty nest"], ans: 0 },
+                { q: "Which stage is also called the 'empty nest' stage?", options: ["Launching", "Middle‑aged family", "Aging family", "Teenagers"], ans: 1 },
+                { q: "The oldest child is between 2.5 and 6 years in which stage?", options: ["Childbearing", "Preschool", "School‑age", "Teenagers"], ans: 1 },
+                { q: "Stage 8, the aging family, ends with:", options: ["Retirement", "Death of both spouses", "Children leaving", "First grandchild"], ans: 1 },
+                { q: "A couple whose youngest child has just left for college is entering:", options: ["Launching", "Middle‑aged (empty nest)", "Aging", "Teenagers"], ans: 1 },
+                { q: "The childbearing stage lasts from birth of first child until:", options: ["First child 30 months", "First child 6 years", "First child 1 year", "Second child"], ans: 0 }
+            ] },
+            tasks: { title: "Developmental Tasks by Stage", next: "transitions", questions: [
+                { q: "A key task of the beginning family is:", options: ["Adjust to parenthood", "Establish mutual relationship and plan for children", "Release young adults", "Adjust to retirement"], ans: 1 },
+                { q: "Which stage requires the family to adjust to pregnancy and prepare for childbirth?", options: ["Beginning", "Childbearing", "Preschool", "Launching"], ans: 1 },
+                { q: "During the family with preschoolers, the parents must:", options: ["Support child’s education", "Adapt to needs of young children and promote development", "Balance independence with guidance", "Cope with loss of spouse"], ans: 1 },
+                { q: "For school‑age families, an important health task is:", options: ["Immunizations and well‑child visits", "Prenatal care", "Geriatric care", "Adolescent risk prevention"], ans: 0 },
+                { q: "During the launching stage, the parents need to:", options: ["Release young adults and reestablish couple relationship", "Adjust to pregnancy", "Plan for retirement", "Manage chronic illness"], ans: 0 },
+                { q: "Which stage’s developmental task includes preparing adolescents for adulthood?", options: ["School‑age", "Teenagers", "Launching", "Middle‑aged"], ans: 1 },
+                { q: "In the aging family, a key task is:", options: ["Cope with loss of spouse and maintain independence", "Have more children", "Focus only on work", "Ignore health"], ans: 0 },
+                { q: "What is a developmental task of the middle‑aged family (empty nest)?", options: ["Adjust to empty nest and prepare for retirement", "Parenting infants", "Launch children", "Manage teenage rebellion"], ans: 0 },
+                { q: "The task of 'providing a safe environment for exploration' is most critical in:", options: ["Preschool stage", "Childbearing", "Aging", "Launching"], ans: 0 },
+                { q: "Which stage includes the task of 'establishing a mutually satisfying marriage'?", options: ["Beginning family", "Childbearing", "Middle‑aged", "Aging"], ans: 0 }
+            ] },
+            transitions: { title: "Factors Affecting Transitions", next: "phnrole", questions: [
+                { q: "Which is an example of an 'off‑time' event that can disrupt family development?", options: ["Teenage pregnancy", "Marriage at age 30", "Having a second child", "Retirement at 65"], ans: 0 },
+                { q: "Poverty and unemployment are which type of factor?", options: ["Socioeconomic", "Cultural", "Health", "Environmental"], ans: 0 },
+                { q: "A family’s ability to cope with stress is called:", options: ["Family resilience", "Family structure", "Family size", "Family APGAR"], ans: 0 },
+                { q: "Migration of parents for overseas work (OFW) affects family transitions by:", options: ["Creating a transnational family", "Having no effect", "Speeding up development", "Only positive impact"], ans: 0 },
+                { q: "Lack of extended family support can make which stage more difficult?", options: ["Childbearing (no help with infant)", "Beginning family", "Aging only", "All stages potentially"], ans: 3 },
+                { q: "Chronic illness in a parent during the teenage stage may lead to:", options: ["Role reversal (parentification of teen)", "No effect", "Faster development", "Wealth"], ans: 0 },
+                { q: "Which factor is considered a protective factor for family transitions?", options: ["Strong social support", "Unemployment", "Isolation", "Discrimination"], ans: 0 },
+                { q: "A disaster (e.g., typhoon) that destroys the family home affects transitions by:", options: ["Causing external stress and potential developmental delay", "Having no impact", "Accelerating tasks", "Only affecting the elderly"], ans: 0 },
+                { q: "Religious beliefs that encourage large families may influence the:", options: ["Pace of childbearing stages", "Beginning stage only", "Aging stage only", "No effect"], ans: 0 },
+                { q: "The PHN should assess for which factor when a family struggles with the launching stage?", options: ["Over‑dependence of adult children", "Lack of prenatal care", "Immunization status", "Dietary habits"], ans: 0 }
+            ] },
+            phnrole: { title: "PHN Role & Family Life Cycle", next: "mnemonics", questions: [
+                { q: "The first step in using the family life cycle framework is:", options: ["Assess the family’s current stage", "Prescribe medication", "Refer to specialist", "Conduct laboratory tests"], ans: 0 },
+                { q: "For a family in the childbearing stage, the PHN should focus on:", options: ["Prenatal care and newborn care education", "Geriatric assessment", "Substance abuse prevention", "Retirement planning"], ans: 0 },
+                { q: "What is an appropriate intervention for a family with school‑age children?", options: ["Support child’s education, immunization, accident prevention", "End‑of‑life planning", "Prenatal classes", "Daycare referrals for infants"], ans: 0 },
+                { q: "A PHN working with a family of teenagers should provide education on:", options: ["STI prevention, substance abuse, parent‑teen communication", "Toilet training", "Weaning", "Diaper changing"], ans: 0 },
+                { q: "When a family is in the launching stage, the PHN can:", options: ["Support parents in letting go and redefining their relationship", "Teach infant CPR", "Provide labor coaching", "Give childhood vaccines"], ans: 0 },
+                { q: "For the aging family, PHN interventions include:", options: ["Chronic disease management, fall prevention, caregiver support", "Prenatal vitamins", "Well‑child visits", "Adolescent counseling"], ans: 0 },
+                { q: "Which of the following is an example of anticipatory guidance for a family in the preschool stage?", options: ["Injury prevention, toilet training, socialization", "College planning", "Retirement finances", "Menopause management"], ans: 0 },
+                { q: "The PHN should refer a family struggling with adolescent substance abuse to:", options: ["Youth counseling services, support groups", "Obstetrician", "Daycare", "Mortuary"], ans: 0 },
+                { q: "A family that cannot accomplish developmental tasks may require:", options: ["Intensive support, referral to social services, and family therapy", "Punishment", "Ignore the problem", "Immediate hospitalization"], ans: 0 },
+                { q: "The PHN’s role in family development includes all EXCEPT:", options: ["Prescribing antidepressants", "Health education", "Referral to resources", "Assessment of stage‑specific risks"], ans: 0 }
+            ] }
+        };
+        // Build final 50-item exam
+        let finalQ = [];
+        for (let sec of ['intro','stages','tasks','transitions','phnrole']) {
+            finalQ = finalQ.concat(quizzes[sec].questions);
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "Which stage follows the 'family with teenagers' in Duvall's model?", options: ["Launching", "Middle‑aged", "Aging", "Empty nest"], ans: 0 });
+        quizzes['final_quiz'] = { title: "Final 50‑Item Exam: Stages of Family Development", next: null, questions: finalQ };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('intro')) { unlockedSections.push('intro'); updateSidebarUI(); } showSection('intro'); }
+        function showSection(id) {
+            if (!unlockedSections.includes(id) && id !== 'home') { alert("Please pass the quiz at the end of the previous section."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-fd-light','text-fd-dark','border-r-4','border-fd-dark'); btn.classList.add('text-slate-600'); });
+            const active = document.getElementById('btn-'+id); if(active) active.classList.add('bg-fd-light','text-fd-dark','border-r-4','border-fd-dark');
+            if(window.innerWidth<768) document.getElementById('sidebar').classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            ['home','intro','stages','tasks','transitions','phnrole','mnemonics','final_quiz_sec'].forEach(sec=>{
+                const btn = document.getElementById('btn-'+sec); if(!btn) return;
+                const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); }
+            });
+        }
+        let currentQuiz = null;
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return;
+            document.getElementById('quiz-title').innerText = qd.title;
+            const container = document.getElementById('quiz-questions-container'); container.innerHTML = '';
+            qd.questions.forEach((q,idx)=>{
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                q.options.forEach((opt,oi)=>{ html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-fd"><span>${opt}</span></label>`; });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz]; if(!qd) return;
+            let score = 0;
+            for(let i=0;i<qd.questions.length;i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                const isCorrect = sel && parseInt(sel.value) === qd.questions[i].ans;
+                if(isCorrect) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv) {
+                    fbDiv.classList.remove('hidden');
+                    const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct</span>`;
+                    else fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct answer: ${correctAns}</span>`;
+                }
+            }
+            const percent = (score/qd.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const btn = document.getElementById('quiz-submit-btn'); btn.classList.add('hidden'); resultDiv.classList.remove('hidden');
+            if(percent>=80) {
+                if(currentQuiz === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center mb-2">🏆</div><h3 class="text-2xl font-black text-center">Family Development Expert!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close Exam</button>`;
+                    return;
+                }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center mb-2">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center mb-2">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%) - need 80%</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const active = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-fd-dark'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-fd-dark'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s = document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', ()=>{
+            updateSidebarUI();
+            document.querySelectorAll('.reveal-text').forEach(el=>el.addEventListener('click',function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); }));
+            const flip = document.getElementById('flipCardStages'); if(flip) flip.addEventListener('click',()=>flip.classList.toggle('flipped'));
+        });
+    </script>
+</body>
+</html>
